@@ -100,8 +100,6 @@ const education=document.createElement('div');education.className='education';
 education.innerHTML='<div><strong>四川美术学院</strong><span>数字媒体艺术 · 信息与交互设计方向 / 2027 届</span></div><div><strong>北京航空航天大学（推免）</strong><span>信息艺术设计 · 人工智能影像研究 / 2027 年入学</span></div>';
 document.querySelector('.about p').after(education);
 document.querySelector('.facts').innerHTML='<div><b>2027</b><small>四川美术学院 · 本科毕业届</small></div><div><b>2.6%</b><small>年级排名前列 · 10/378</small></div><div><b>AI × 交互</b><small>求职方向</small></div>';
-document.querySelector('footer .link').outerHTML='<a class="link" href="mailto:563428054@qq.com">563428054@qq.com <span>↗</span></a>';
-document.querySelector('footer').lastElementChild.lastChild.textContent='© 2026 韦舒媛';
 lucide.createIcons();
 
 const reducedMotion=matchMedia('(prefers-reduced-motion:reduce)');
