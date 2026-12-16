@@ -10,8 +10,8 @@ const projects=[
   {title:'AIGC 管线与竞品分析',points:['<strong>原生素材生产管线：</strong>跑通 Nano Banana Pro + Seedance 2.0 / ViduQ3 + SunoAI 的原生素材工业化流水线。','<strong>热点广告分析平台：</strong>搭建基于 Gemini 的热点广告数据分析平台。','<strong>竞品与投放洞察：</strong>定期输出欧美热点素材周报及投放深度分析，为创意策划与素材迭代提供依据。']}
  ]},
  {id:'huashan',category:'practice',title:'花山之响',description:'交互艺术装置作品。获第 20 届中国好创意数智声景专项赛全国总决赛数字交互空间类国家二等奖。',role:'交互装置 · 数智声景',date:'2026.08 · 国家二等奖',color:'#3155f5',ink:'#fff',media:[['video','花山之响 · 装置交互演示','assets/huashan-demo.mp4',null,'assets/huashan-photo-1.webp','landscape',true]]},
- {id:'ancient-type',category:'practice',title:'古世界语的呢喃',description:'实验性字体设计项目。以视频与图片呈现字形实验、动态表达与设计过程。',role:'实验字体设计 · 动态视觉',date:'字体与视觉实验·中国好创意国家级二等奖',award:'中国好创意国家级二等奖',color:'#ff6b35',ink:'#111',media:[['video','字体动态实验'],['image','字形设计'],['image','字体应用与视觉实验']]},
- {id:'digital-equity',category:'practice',title:'裂隙之外：数字公平滑动叙事',description:'以数字公平为主题的 HTML5 交互作品。获 2026 年第 20 届中国好创意省级一等奖。',role:'HTML5 · 交互叙事',date:'2026.08 · 中国好创意省级一等奖',color:'#b9f227',ink:'#111',media:[['video','滑动叙事演示'],['image','交互页面'],['image','叙事结构与体验流程']]},
+ portfolioStudies['ancient-type'],
+ portfolioStudies['digital-equity'],
  {
   id:'her',category:'practice',title:'Her · 电影网页设计',
  hoverCover:'assets/her-node.webp',hoverCoverAlt:'《Her》关键节点：首次争吵',
@@ -21,7 +21,7 @@ const projects=[
   mediaSummary:'网页录屏 / 思维导图 / 界面截图',color:'#edb5d1',ink:'#111',
   media:[['video','《Her》电影专题网页录屏','assets/her-demo.mp4',null,'assets/her-home.webp','landscape',true]]
  },
- {id:'cave',category:'practice',title:'CAVE',description:'手绘实验动画作品。获中国好创意省级一等奖。',role:'手绘实验动画',date:'中国好创意省级一等奖',color:'#111',ink:'#fff',media:[['video','动画正片'],['image','手绘分镜'],['image','逐帧画稿与制作过程']]},
+ portfolioStudies['cave'],
  {id:'silent-release',category:'ai',title:'无声的发泄',description:'围绕“隐形崩溃”展开的 AI 数字交互游戏。通过计算机视觉捕捉面部动作，将愤怒、喜悦与悲伤转化为文字弹幕、护盾与能量反馈，让难以言说的压力获得可见、可互动的出口。',cardDescription:'将面部表情转化为弹幕、护盾与能量，让难以言说的压力获得出口。',cover:'assets/silent-venting-cover.jpg',coverAlt:'无声的发泄：微笑触发向日葵与文字粒子的游戏画面',coverBackground:'#f4dc87',role:'概念策划 · 交互设计 · AI 协作开发',date:'AI 交互游戏 · 计算机视觉',color:'#edb5d1',ink:'#111',media:[['video','无声的发泄 · 游戏交互演示','assets/silent-venting-demo.mp4',null,'assets/silent-venting-cover.jpg','landscape',true]]},
  {id:'wow-balloon',category:'practice',title:'哇！气球',description:'一件由我与八岁妹妹共同创作的声控交互装置游戏。从“想在家大喊，却被告知不礼貌”的生活片段出发，将声音转化为气球的膨胀、色彩与飞行，让情绪在安全的游戏空间里得到表达。',cardDescription:'与八岁妹妹共同创作，用声音推动气球飞向太空，探索情绪表达与自我接纳。',cover:'assets/wow-balloon-poster.jpg',coverAlt:'哇！气球作品展板：儿童使用 Arduino 声控装置与气球游戏的现场',coverBackground:'#ffbd2d',role:'共同创作 · 交互设计 · 软硬件实现',date:'声控交互装置 · 儿童情绪表达',color:'#edb5d1',ink:'#111',media:[['video','哇！气球 · 声控交互演示','assets/wow-balloon-demo.mp4',null,'assets/wow-balloon-demo-poster.jpg','landscape',true],['image','哇！气球 · 作品展板','assets/wow-balloon-poster.jpg',null,null,'poster']]}
 ];
@@ -43,7 +43,7 @@ projects.push(
  ]}
 );
 const destinations={afk:'#experience-projects',huashan:'#signals-track','digital-equity':'#signals-track',her:'#signals-track','ancient-type':'#visuals-track',cave:'#visuals-track','silent-release':'#experiment-projects','wow-balloon':'#experiment-projects'};
-document.querySelectorAll('#work article').forEach((article,index)=>article.dataset.project=projects[index].id);
+document.querySelectorAll('#work article:not([data-spotlight])').forEach((article,index)=>article.dataset.project=projects[index].id);
 projects.slice(3).forEach(p=>{
  const track=document.querySelector(p.category==='aigc'?'#aigc-track':destinations[p.id]);
  const card=document.createElement('article');card.className='card';card.dataset.project=p.id;
@@ -144,7 +144,7 @@ function projectMedia(media){
  const [type,label,src,href,poster,layout,idlePoster]=media;
  if(!src)return placeholder(media);
  if(type==='video'){
-  const video=`<video controls playsinline preload="metadata"${poster?` poster="${poster}"`:''} aria-label="${label}"><source src="${src}" type="video/mp4">你的浏览器无法播放此视频。<a href="${src}">打开演示视频</a></video>`;
+  const video=`<video controls playsinline preload="${src.startsWith('assets/studies/')?'none':'metadata'}"${poster?` poster="${poster}"`:''} aria-label="${label}"><source src="${src}" type="video/mp4">你的浏览器无法播放此视频。<a href="${src}">打开演示视频</a></video>`;
   return `<figure class="project-media demo-media${layout==='landscape'?' landscape-media':''}">${idlePoster&&poster?`<div class="video-stage" data-playing="false">${video}<div class="video-idle-poster"><img src="${poster}" alt="${label}封面"><button class="video-poster-play" type="button" aria-label="播放${label}" title="播放视频"><i data-lucide="play" aria-hidden="true"></i></button></div></div>`:video}<figcaption>${label}</figcaption></figure>`;
  }
  const img=`<img src="${src}" alt="${label}" loading="lazy" decoding="async" width="2560" height="1348">`;
@@ -157,7 +157,8 @@ function projectMarkup(p){
  const playLink=p.url?`<a class="play-project" href="${p.url}" target="_blank" rel="noopener noreferrer">在线游玩 <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>`:'';
  const downloadLink=p.apkUrl?`<a class="play-project" href="${p.apkUrl}" target="_blank" rel="noopener noreferrer">下载安卓 APK <i data-lucide="download" aria-hidden="true"></i></a>`:'';
  let story;
- if(p.id==='hellycat')story=document.querySelector('#hellycat-case').innerHTML;
+ if(p.story)story=p.story;
+ else if(p.id==='hellycat')story=document.querySelector('#hellycat-case').innerHTML;
  else if(p.id==='cat-talk')story=document.querySelector('#cat-talk-case').innerHTML;
  else if(p.id==='silent-release')story=document.querySelector('#silent-venting-case').innerHTML;
  else if(p.id==='huashan')story=document.querySelector('#huashan-case').innerHTML;
@@ -169,8 +170,9 @@ function projectMarkup(p){
  if(p.id==='afk')story+=document.querySelector('#afk-intelligence-case').innerHTML;
  if(p.id==='tumate')story+=document.querySelector('#tumate-introduction-case').innerHTML;
  const award=p.award?`<dt>获奖情况</dt><dd>${p.award}</dd>`:'';
- const intro=p.id==='huashan'?`<section class="detail-intro detail-inner media-only-intro"><div><span class="eyebrow">${p.date}</span><h2 id="detail-title">${p.title}</h2></div></section>`:`<section class="detail-intro detail-inner"><div><span class="eyebrow">${p.date}</span><h2 id="detail-title">${p.title}</h2><p>${p.description}</p>${p.disclosure?`<p class="confidentiality-note"><strong>${p.disclosure}</strong></p>`:''}<div class="detail-actions">${playLink}${downloadLink}</div></div><dl class="detail-meta"><dt>${p.category==='ai'||p.id==='afk'?'我的职责':'创作方向'}</dt><dd>${p.role}</dd>${award}<dt>${p.id==='hellycat'?'运行平台':'项目素材'}</dt><dd>${p.mediaSummary||(p.id==='hellycat'?'电脑浏览器 / 安卓手机':p.media.some(m=>m[0]==='video')?'视频 / 图片 / 过程记录':'界面图片 / 过程记录')}</dd></dl></section>`;
- return intro+`<div class="detail-canvas${p.id==='huashan'?' huashan-media':''}"><div class="detail-inner">${projectMedia(p.media[0])}${story}</div></div>`;
+ const authors=p.authors?`<dt>共同创作</dt><dd>${p.authors}</dd>`:'';
+ const intro=p.id==='huashan'?`<section class="detail-intro detail-inner media-only-intro"><div><span class="eyebrow">${p.date}</span><h2 id="detail-title">${p.title}</h2></div></section>`:`<section class="detail-intro detail-inner"><div><span class="eyebrow">${p.date}</span><h2 id="detail-title">${p.title}</h2><p>${p.description}</p>${p.disclosure?`<p class="confidentiality-note"><strong>${p.disclosure}</strong></p>`:''}<div class="detail-actions">${playLink}${downloadLink}</div></div><dl class="detail-meta"><dt>${p.category==='ai'||p.id==='afk'?'我的职责':'创作方向'}</dt><dd>${p.role}</dd>${authors}${award}<dt>${p.id==='hellycat'?'运行平台':'项目素材'}</dt><dd>${p.mediaSummary||(p.id==='hellycat'?'电脑浏览器 / 安卓手机':p.media.some(m=>m[0]==='video')?'视频 / 图片 / 过程记录':'界面图片 / 过程记录')}</dd></dl></section>`;
+ return intro+`<div class="detail-canvas${p.story?' study-case':''}${p.id==='huashan'?' huashan-media':''}"><div class="detail-inner">${projectMedia(p.media[0])}${story}</div></div>`;
 }
 function renderDetail(p){
  detailCarousels.forEach(carousel=>carousel.destroy());detailCarousels=[];

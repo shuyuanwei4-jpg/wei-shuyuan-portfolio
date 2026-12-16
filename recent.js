@@ -138,7 +138,7 @@
     }
   ];
 
-const groups = {practice: '互动艺术', learn: '学习体验', games: '手机游戏'};
+  const groups = {practice: '互动艺术', learn: '学习体验', games: '手机游戏'};
   const recent = document.querySelector('#recent');
   const arrow = '<i data-lucide="arrow-up-right" aria-hidden="true"></i>';
 
@@ -213,29 +213,43 @@ const groups = {practice: '互动艺术', learn: '学习体验', games: '手机�
     </button>`;
   }
 
+  const featured = new Map([...document.querySelectorAll('[data-spotlight]')].map(el => [el.id, el]));
   recent.querySelector('.recent-groups').innerHTML = Object.entries(groups).map(([key,title]) =>
     `<section class="recent-group" data-collection="${key}" aria-labelledby="heading-${key}">
        <h3 id="heading-${key}">${title}</h3>
-       <div class="recent-grid">${works.filter(p => p.group === key).map(card).join('')}</div>
+       <div class="recent-grid">${works.filter(p => p.group === key && !featured.has(p.id)).map(card).join('')}</div>
      </section>`).join('');
   lucide.createIcons({root:recent});
 
   const cards = new Map();
   let returnHash = '#recent';
   for (const p of works) {
-    const trigger = document.getElementById(p.id);
+    const spotlight = featured.get(p.id);
+    const trigger = spotlight?.querySelector('.project-detail-trigger') || document.getElementById(p.id);
     cards.set('#'+p.id, trigger);
     trigger.addEventListener('click', () => {
       const hash = '#' + p.id;
-      returnHash = hash === location.hash ? '#recent' : location.hash;
+      returnHash = hash === location.hash ? (spotlight ? '#work' : '#recent') : location.hash;
       history.replaceState(history.state, '', hash);
-      openProject(trigger, {color:p.color, ink:p.ink || '#111', render:() => renderCase(p)});
+      openProject(spotlight || trigger, {color:p.color, ink:p.ink || '#111', render:() => renderCase(p)});
+    });
+  }
+
+  for (const id of Object.keys(portfolioStudies)) {
+    const article = document.querySelector('article[data-project="' + id + '"]');
+    cards.set('#' + id,article);
+    article.addEventListener('click', () => {
+      returnHash = location.hash === '#' + id ? '#signals' : location.hash;
+      history.replaceState(history.state, '', '#' + id);
     });
   }
 
   const collections = [...recent.querySelectorAll('[data-collection]')];
   document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => {
     const key = button.dataset.filter;
+    for (const spotlight of featured.values()) {
+      spotlight.hidden = !['all', 'recent', 'practice'].includes(key);
+    }
     for (const group of collections) {
       group.hidden = !['all', 'recent', group.dataset.collection].includes(key);
     }
@@ -248,12 +262,12 @@ const groups = {practice: '互动艺术', learn: '学习体验', games: '手机�
     const trigger = cards.get(location.hash);
     if (!trigger || detail.open) return;
     if (!trigger.getClientRects().length) document.querySelector('[data-filter="all"]').click();
-    trigger.scrollIntoView({block:'center', behavior:'instant'});
+    (trigger.closest('[data-spotlight]') || trigger).scrollIntoView({block:'center', behavior:'instant'});
     trigger.focus({preventScroll:true});
     trigger.click();
   }
   detail.addEventListener('close', () => {
-    if (!detail.open && cards.has(location.hash) && cards.get(location.hash) === sourceCard) {
+    if (!detail.open && cards.has(location.hash) && sourceCard?.contains(cards.get(location.hash))) {
       history.replaceState(history.state, '', returnHash || (location.pathname + location.search));
     }
   });

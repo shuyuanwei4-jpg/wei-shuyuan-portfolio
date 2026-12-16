@@ -5,6 +5,16 @@
 
 完整的静态网站源码与媒体文件，无需安装依赖。双击 `index.html` 或 `old-version.html` 可以本地浏览对应版本；将整个文件夹发送给别人，对方也可以解压后打开。
 
+## 精选项目与作品资料
+
+新版和旧版的精选项目依次为 [共生深海](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#symbiosis)、[包个饺子](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#dumpling-lab)、HellyCat 洗猫猫、KIN//X 和你说我猜。前两件作品也会出现在「近期作品」和「内容与交互」筛选结果里，每页只展示一次。
+
+两版共用 `studies.js`、`studies.css` 和 `assets/studies/`。新增资料均可在「内容与交互」中阅读。
+
+- [裂隙之外](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#digital-equity) 包含手机录屏、海报和滑动叙事流程。共同创作者为韦舒媛、罗艺钒。
+- [古世界语的呢喃](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#ancient-type) 包含字体短片、字形推演、笔画规范、摄影海报和两张动态海报。
+- [CAVE · 眼见为实](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#cave) 包含动画正片、原画、可逐幅查看的洞穴场景和两张海报。
+
 ## 近期作品
 
 [新版](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#recent) · [旧版](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/old-version.html#recent)
@@ -48,7 +58,7 @@ git push origin main
 
 GitHub Pages 会自动更新，通常需要几分钟。保持 `assets` 的相对路径，无需配置服务器或模型密钥。
 
-「无声的发泄」仅展示视频和介绍，不包含游玩入口。尚未上传的其他项目素材保留占位。
+「无声的发泄」仅展示视频和介绍，不包含游玩入口。
 
 AFK 实习详情页展示 AFK.Crush 的 TikTok 账号截图；点击图片或「查看 TikTok 作品」，在新标签页打开 https://www.tiktok.com/@afkarena.crush 。截图为 `assets/afk-crush-tiktok.webp`，保留完整画面与原始比例，支持电脑和手机查看。
 
@@ -64,7 +74,7 @@ AFK 实习详情页展示 AFK.Crush 的 TikTok 账号截图；点击图片或「
 
 作品为《廉洁精神照古今》《通天傩舞：解码赣傩舞谱中的传统天文观》与「TuMate 途搭子」智能座舱 HMI 概念设计。点击卡片可播放正式视频，并阅读整理后的创作背景、叙事方法、设计重点与 AI 制作流程。AIGC 卡片与「交互与叙事」使用相同尺寸和内边距，默认显示文字，悬停或键盘聚焦时渐显视频封面，离开后恢复文字。封面为覆盖层，不改变卡片大小；胶片与自动轮播保留。卡片与播放器封面取自各自视频画面，进入详情后加载播放器，关闭详情停止播放。
 
-「交互与叙事」采用同样的渐显动效，尚未提供封面素材的项目暂显示预览占位，后续填写项目 hoverCover 或媒体图片即可自动替换。通天傩舞标签为「数字非遗·中国好创意省级三等奖」，详情页获奖情况同步补充。
+「交互与叙事」采用同样的渐显动效，可用项目 hoverCover 或媒体图片设置封面。通天傩舞标签为「数字非遗·中国好创意省级三等奖」，详情页获奖情况同步补充。
 
 三个上传的压缩视频保留原始清晰度、声音和时长，只调整容器索引以便浏览器尽快开始播放。视频为 `assets/integrity-film.mp4`（约 62 秒）、`assets/nuo-dance.mp4`（约 103 秒）、`assets/tumate.mp4`（约 83 秒），相应封面为同名 `-poster.jpg`。
 
