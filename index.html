@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="afk-growth.css?v=20261105-3">
   <link rel="stylesheet" href="portfolio-play.css?v=2">
   <link rel="stylesheet" href="version-links.css">
+  <link rel="stylesheet" href="recent.css?v=20261216">
 </head>
 <body>
   <header class="top">
@@ -85,7 +86,7 @@
         <span>看作品</span>
       </a>
     </section>
-    <section class="section" id="work"><div class="section-head"><h2>Selected work</h2><div class="section-note">精选项目<br>以产品判断、用户体验和落地结果为线索。</div></div><div class="filters" aria-label="项目筛选"><button aria-pressed="true" data-filter="all">全部项目</button><button aria-pressed="false" data-filter="ai">AI 产品</button><button aria-pressed="false" data-filter="aigc">AIGC 创作</button><button aria-pressed="false" data-filter="practice">内容与交互</button><button aria-pressed="false" data-filter="experience">实习经历</button></div>
+    <section class="section" id="work"><div class="section-head"><h2>Selected work</h2><div class="section-note">精选项目<br>以产品判断、用户体验和落地结果为线索。</div></div><div class="filters" aria-label="项目筛选"><button aria-pressed="true" data-filter="all">全部项目</button><button aria-pressed="false" data-filter="recent">近期作品</button><button aria-pressed="false" data-filter="ai">AI 产品</button><button aria-pressed="false" data-filter="aigc">AIGC 创作</button><button aria-pressed="false" data-filter="practice">内容与交互</button><button aria-pressed="false" data-filter="learn">学习体验</button><button aria-pressed="false" data-filter="games">手机游戏</button><button aria-pressed="false" data-filter="experience">实习经历</button></div>
       <article class="featured">
         <a class="featured-media project-preview" href="https://meowcat.fun/" target="_blank" rel="noopener noreferrer" aria-label="在线游玩 HellyCat 洗猫猫（新窗口打开）">
           <span class="preview-wordmark" aria-hidden="true">HELly<br>CAT</span>
@@ -97,6 +98,13 @@
         <div class="featured-body"><div><span class="eyebrow">独立开发 · 2026</span><h3>HellyCat 洗猫猫</h3><p>用 Codex + Gemini 独立完成的小游戏。从玩法、交互到开发验证，探索 AI 辅助开发与趣味体验。</p></div><button class="link project-detail-trigger" type="button" aria-haspopup="dialog">查看项目 <i data-lucide="arrow-up-right" aria-hidden="true"></i></button></div>
       </article>
       <div class="grid" style="margin-top:18px"><article class="card"><div><span class="eyebrow">抖音 AI 创变者计划黑客松</span><h3>KIN//X<br>AI 动捕系统</h3><p>把复杂的动捕能力转化成更轻量的创作工具，探索 AI 如何降低内容生产门槛。</p></div><div class="card-foot"><span class="tag">产品负责人 · 用户研究 · 前端优化</span><span>01 ↗</span></div></article><article class="card"><div><span class="eyebrow">抖音 AI 创变者黑客松</span><h3>你说我猜<br>猫语沟通器</h3><p>一个移动端交互网页，用趣味反馈把 AI 能力变成可分享的社交体验。</p></div><div class="card-foot"><span class="tag">移动端 · AI 体验</span><span>02 ↗</span></div></article></div>
+    </section>
+    <section class="section" id="recent" aria-labelledby="recent-heading">
+      <div class="section-head">
+        <h2 id="recent-heading">Recent work</h2>
+        <div class="section-note">近期作品<br>2026.11 — 2026.12</div>
+      </div>
+      <div class="recent-groups"></div>
     </section>
     <section class="section" id="experience" aria-labelledby="experience-heading">
       <div class="section-head"><h2 id="experience-heading">Experience</h2><div class="section-note">实习经历<br>创意策划、AIGC 生产与数据迭代。</div></div>
@@ -546,6 +554,7 @@
     </div>
   </dialog>
 <script src="assets/lucide.min.js"></script>
-<script src="refinement.js?v=20261125-1"></script>
+<script src="refinement.js?v=20261125-1&amp;recent=20261216"></script>
+<script src="recent.js?v=20261216"></script>
 <script src="portfolio-play.js?v=2"></script>
 </body></html>

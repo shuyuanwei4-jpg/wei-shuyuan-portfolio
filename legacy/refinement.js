@@ -121,6 +121,7 @@ function showLightboxImage(index){
 }
 function openMediaLightbox(link){
  lightboxLinks=[...link.closest('[data-lightbox-gallery]').querySelectorAll('[data-lightbox-image]')];
+ mediaLightbox.classList.toggle('single-image',lightboxLinks.length===1);
  lightboxTrigger=link;showLightboxImage(lightboxLinks.indexOf(link));
  mediaLightbox.setAttribute('aria-label',`${detail.querySelector('#detail-title').textContent}图片大图`);
  mediaLightbox.showModal();if(cursorActive)liftCursor();
@@ -151,11 +152,8 @@ function projectMedia(media){
  const linkLabel=layout==='external'?'查看 TikTok 作品':'meowcat.fun';
  return `<figure class="project-media screenshot-media${layout==='external'?' external-media':''}">${href?`<a href="${href}" target="_blank" rel="noopener noreferrer" aria-label="${label}，${layout==='external'?'查看 TikTok 作品':'在线游玩'}（新窗口打开）">${img}</a>`:img}<figcaption>${label}${href?' / <a href="'+href+'" target="_blank" rel="noopener noreferrer">'+linkLabel+' <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>':''}</figcaption></figure>`;
 }
-function renderDetail(p){
- detailCarousels.forEach(carousel=>carousel.destroy());detailCarousels=[];
- mvpPosterObserver?.disconnect();mvpPosterObserver=null;
+function projectMarkup(p){
  const headings=p.category==='ai'?['用户与问题','关键决策与交互','验证与复盘']:['创作与背景','设计与制作过程','结果与反思'];
- const body=document.querySelector('#detail-body');
  const playLink=p.url?`<a class="play-project" href="${p.url}" target="_blank" rel="noopener noreferrer">在线游玩 <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>`:'';
  const downloadLink=p.apkUrl?`<a class="play-project" href="${p.apkUrl}" target="_blank" rel="noopener noreferrer">下载安卓 APK <i data-lucide="download" aria-hidden="true"></i></a>`:'';
  let story;
@@ -172,7 +170,13 @@ function renderDetail(p){
  if(p.id==='tumate')story+=document.querySelector('#tumate-introduction-case').innerHTML;
  const award=p.award?`<dt>获奖情况</dt><dd>${p.award}</dd>`:'';
  const intro=p.id==='huashan'?`<section class="detail-intro detail-inner media-only-intro"><div><span class="eyebrow">${p.date}</span><h2 id="detail-title">${p.title}</h2></div></section>`:`<section class="detail-intro detail-inner"><div><span class="eyebrow">${p.date}</span><h2 id="detail-title">${p.title}</h2><p>${p.description}</p>${p.disclosure?`<p class="confidentiality-note"><strong>${p.disclosure}</strong></p>`:''}<div class="detail-actions">${playLink}${downloadLink}</div></div><dl class="detail-meta"><dt>${p.category==='ai'||p.id==='afk'?'我的职责':'创作方向'}</dt><dd>${p.role}</dd>${award}<dt>${p.id==='hellycat'?'运行平台':'项目素材'}</dt><dd>${p.mediaSummary||(p.id==='hellycat'?'电脑浏览器 / 安卓手机':p.media.some(m=>m[0]==='video')?'视频 / 图片 / 过程记录':'界面图片 / 过程记录')}</dd></dl></section>`;
- body.innerHTML=intro+`<div class="detail-canvas${p.id==='huashan'?' huashan-media':''}"><div class="detail-inner">${projectMedia(p.media[0])}${story}</div></div>`;
+ return intro+`<div class="detail-canvas${p.id==='huashan'?' huashan-media':''}"><div class="detail-inner">${projectMedia(p.media[0])}${story}</div></div>`;
+}
+function renderDetail(p){
+ detailCarousels.forEach(carousel=>carousel.destroy());detailCarousels=[];
+ mvpPosterObserver?.disconnect();mvpPosterObserver=null;
+ const body=document.querySelector('#detail-body');
+ body.innerHTML=p.render?p.render():projectMarkup(p);
  if(p.id==='huashan')body.querySelector('.demo-media figcaption').remove();
  body.querySelectorAll('[data-lightbox-image]').forEach(link=>link.addEventListener('click',e=>{e.preventDefault();openMediaLightbox(link);}));
  const caseMedia=body.querySelector('.case-media');if(caseMedia)caseMedia.innerHTML=projectMedia(p.media[1]);

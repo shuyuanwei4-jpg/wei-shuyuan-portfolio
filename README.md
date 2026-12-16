@@ -5,6 +5,26 @@
 
 完整的静态网站源码与媒体文件，无需安装依赖。双击 `index.html` 或 `old-version.html` 可以本地浏览对应版本；将整个文件夹发送给别人，对方也可以解压后打开。
 
+## 近期作品
+
+[新版](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#recent) · [旧版](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/old-version.html#recent)
+
+两个入口共用 `recent.js`、`recent.css` 和 `assets/recent/`。在作品筛选中选择「近期作品」可查看本次更新的全部作品。每个作品都可以用下表的片段地址进入详情。
+
+| 分类 | 作品详情 |
+| --- | --- |
+| 内容与交互 · 互动艺术 | [共生深海](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#symbiosis)、[包个饺子](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#dumpling-lab)、[热梗闲谈](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#meme-stage)、[饺子立体书](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#jiaozi-book) |
+| 学习体验 | [追光实验室](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#light-lab)、[第一股](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#first-share) |
+| 手机游戏 | [花灵衣橱](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#satin-bloom)、[落日车神](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#sunset-rush)、[雪夜配对邮局](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#santa-pairs)、[圣诞喵藏藏](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#snow-kitty) |
+
+视频按需加载。共生深海的 A3 展板可放大浏览或下载原始 PDF。包个饺子包含团队网站和四个交互原型入口。花灵衣橱的短录屏展示 v0.21 的配对操作，试玩链接指向公开发布版本。在线体验需要联网。
+
+### 共生深海短片署名
+
+- 配乐 [Heartwarming](https://www.incompetech.com/music/royalty-free/index.html?isrc=USUAN1100207)，Kevin MacLeod (incompetech.com)，[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。片中有剪辑、变速、循环和混音。
+- 音效 [Swishes Sound Pack](https://lpc.opengameart.org/node/4693)，artisticdude，CC0。片中有变速、滤波和分层混音。
+- 脑电可视化参考 Schalk, G. (2009). [EEG Motor Movement/Imagery Dataset v1.0.0](https://physionet.org/content/eegmmidb/1.0.0/)，PhysioNet，DOI 10.13026/C28G6P，ODC-By 1.0。演示使用合成波形。
+
 ## 文件
 
 - `index.html`：新版首页与项目详情正文。
