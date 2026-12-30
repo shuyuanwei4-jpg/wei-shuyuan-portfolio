@@ -37,7 +37,22 @@ main:has(#recent.is-filtered:not([hidden])) #work { padding-bottom: 0; border-bo
 [data-collection="games"] .recent-art { aspect-ratio: 4/5; }
 #satin-bloom img { object-position: 50% 8%; }
 #santa-pairs img { object-position: 50% 22%; }
-#sunset-rush img, #snow-kitty img { object-position: 50% 34%; }
+#sunset-rush img { object-position: 50% 34%; }
+.playable-card .recent-art { position:relative; color:var(--ink); text-decoration:none; }
+.playable-card .recent-art img { object-position:50% 0; transform-origin:50% 55%; }
+.playable-card .play-now {
+  position:absolute; inset:auto 0 0; height:16%; min-height:30px;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  border-top:2px solid var(--ink); background:#ffe572;
+  font-size:clamp(15px,1.3vw,19px); font-weight:800;
+}
+.playable-card .play-now svg { width:1em; height:1em; fill:currentColor; }
+.playable-card .recent-caption {
+  flex:1; align-content:start; font:inherit; text-align:left; color:inherit;
+  background:white; border:0; cursor:pointer;
+}
+.playable-card > :focus-visible { outline:3px solid var(--ink); outline-offset:-5px; }
+.playable-card .recent-art:hover .play-now { background:#ffda3b; }
 .recent-caption {
   display: grid; width: 100%; align-items: center; grid-template-columns: 1fr auto;
   row-gap: 5px; column-gap: 6px; padding: 19px 22px 21px;
@@ -49,7 +64,7 @@ main:has(#recent.is-filtered:not([hidden])) #work { padding-bottom: 0; border-bo
 [data-collection="games"] .recent-caption { padding-inline: 16px; }
 @media(hover:hover) and (prefers-reduced-motion:no-preference) {
   .recent-card:hover { transform: translate(-3px,-4px); box-shadow: 7px 8px 0 #111; }
-  .recent-card:hover svg { transform: translate(3px,-3px); }
+  .recent-card:hover .recent-caption svg { transform: translate(3px,-3px); }
   .recent-card:hover img { scale: 1.04; }
   #jiaozi-book:hover img { scale: 1.56; }
   .study-grid a:hover img { box-shadow: 4px 4px 0; transform: translate(-3px,-3px); }

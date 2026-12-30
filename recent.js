@@ -89,6 +89,19 @@
       ]
     },
     {
+      id: 'mewmino', group: 'games', title: 'Mewmino', name: 'Cat Logic Puzzle', full: 'Mewmino 喵喵藏藏',
+      date: '2026.12', color: '#bbe7ff', cover: 'mewmino-menu.png', playable: true,
+      theme: '逻辑推理 · 猫咪舞厅', summary: '推理找猫，带自家猫上台跳舞。',
+      intro: '每行、每列、每种颜色里各藏着一只猫。两只猫不能挨在一起，斜角也不行。从露面的第一只猫开始，试着推断下一只藏在哪一格。',
+      links: [['snow-kitty/?v=23&lang=zh', '在线试玩'], ['snowcat-play/', '早期触屏版']],
+      gallery: [['mewmino-board.png','单击排除，双击找猫'],['ice','冰块与倒计时'],['mewmino-dance.png','猫咪舞厅']],
+      chapters: [
+        ['把推理过程留在棋盘上', '轻点做标记，拖过一排格子可以连续排除，双击才会确认找猫。标记和答案分开，玩家可以放心试着推一遍，发现矛盾再撤销。'],
+        ['当棋盘结冰', '每找到一只猫，冰块就薄一层。限时关和破冰关叠在一起时，先找哪一只猫，会影响接下来能看见多少线索。'],
+        ['让自家猫也来跳舞', '找齐猫咪，它们就会登台跳舞。打开舞厅，选一张自家猫的照片，框出猫脸，再给它挑顶帽子、换一段舞步，就能让它加入这支舞队。']
+      ]
+    },
+    {
       id: 'satin-bloom', group: 'games', title: '花灵衣橱', name: 'Satin Bloom', full: '绮花仙境 · 花灵衣橱',
       date: '2026.12', color: '#f1d5e6', cover: 'bloom',
       theme: '配对消除 · 角色收集', summary: '清空牌面，让花灵从剪影里现身。',
@@ -123,18 +136,6 @@
         ['先配鼓，还是先找星星', '第三关，眼前两面鼓已经能凑成一对，中间的住户却在等星星。先打包鼓，会少一个空钩。等星星送到，鼓也会跟着发出。这个小小的延迟，让玩家开始读下一项心愿。'],
         ['让旧规则有新的用法', '第 6 关出现冰封，第 14 关加入住户封签和第二批礼物，第 24 关引入联单。后半程把这些条件叠在一起，取件、暂存和投递的先后顺序也随之变化。']
       ]
-    },
-    {
-      id: 'snow-kitty', group: 'games', title: '圣诞喵藏藏', name: 'Snow Kitty',
-      date: '2026.12', color: '#bbe7ff', cover: 'snow',
-      theme: '逻辑推理 · 隐藏寻猫', summary: '从第一只猫开始，排除不可能的格子。',
-      intro: '一块彩色棋盘上，每行、每列、每种颜色里各藏着一只猫。两只猫不能挨在一起，斜角也不行。先划掉不可能的位置，再双击你认定的那一格。',
-      links: [['snow-kitty/', '在线试玩'], ['snowcat-play/', '早期触屏版']],
-      gallery: [['snow','第一关 · 双击找到猫'],['fifth','第五关 · 排除相邻位置'],['ice','第二十关 · 冰块与倒计时']],
-      chapters: [
-        ['把推理过程留在棋盘上', '轻点做标记，拖过一排格子可以连续排除，双击才会确认找猫。标记和答案分开，玩家可以放心试着推一遍，发现矛盾再撤销。'],
-        ['当棋盘结冰', '每找到一只猫，冰块就薄一层。限时关和破冰关叠在一起时，先找哪一只猫，会影响接下来能看见多少线索。']
-      ]
     }
   ];
 
@@ -143,8 +144,9 @@
   const arrow = '<i data-lucide="arrow-up-right" aria-hidden="true"></i>';
 
   function photo([file, label]) {
-    return `<figure><a href="${assets}${file}.webp" data-lightbox-image aria-label="放大查看${label}">
-      <img src="${assets}${file}.webp" alt="${label}" decoding="async" loading="lazy">
+    const src = assets + (file.includes('.') ? file : file + '.webp');
+    return `<figure><a href="${src}" data-lightbox-image aria-label="放大查看${label}">
+      <img src="${src}" alt="${label}" decoding="async" loading="lazy">
       <i data-lucide="maximize-2" aria-hidden="true"></i></a><figcaption>${label}</figcaption></figure>`;
   }
 
@@ -203,6 +205,17 @@
 
   // Use native buttons so the existing dialog can return focus to the exact card.
   function card(p) {
+    if (p.playable) {
+      return `<div id="${p.id}" class="recent-card playable-card" style="--tint:${p.color}">
+        <a class="recent-art" href="${url(p.links[0][0])}" target="_blank" rel="noopener noreferrer"
+          aria-label="在线试玩 ${p.full}（新窗口打开）">
+          <img src="${assets}${p.cover}" alt="" loading="lazy" decoding="async">
+          <span class="play-now"><i data-lucide="play" aria-hidden="true"></i>在线试玩</span>
+        </a>
+        <button type="button" class="recent-caption project-detail-trigger" aria-haspopup="dialog"
+          aria-label="查看${p.full}项目详情"><strong>${p.title}</strong>${arrow}<span>${p.summary}</span></button>
+      </div>`;
+    }
     const covers = [p.cover].flat();
     return `<button type="button" id="${p.id}" class="recent-card" aria-haspopup="dialog"
       aria-label="查看${p.full || p.title}项目详情" style="--tint:${p.color}">
@@ -225,13 +238,14 @@
   let returnHash = '#recent';
   for (const p of works) {
     const spotlight = featured.get(p.id);
-    const trigger = spotlight?.querySelector('.project-detail-trigger') || document.getElementById(p.id);
+    const cardElement = spotlight || document.getElementById(p.id);
+    const trigger = cardElement.querySelector('.project-detail-trigger') || cardElement;
     cards.set('#'+p.id, trigger);
     trigger.addEventListener('click', () => {
       const hash = '#' + p.id;
       returnHash = hash === location.hash ? (spotlight ? '#work' : '#recent') : location.hash;
       history.replaceState(history.state, '', hash);
-      openProject(spotlight || trigger, {color:p.color, ink:p.ink || '#111', render:() => renderCase(p)});
+      openProject(cardElement, {color:p.color, ink:p.ink || '#111', render:() => renderCase(p)});
     });
   }
 
@@ -259,10 +273,11 @@
 
   // Public links like #symbiosis open an individual work in either edition.
   function openFromLink() {
+    if (location.hash === '#snow-kitty') history.replaceState(history.state, '', '#mewmino');
     const trigger = cards.get(location.hash);
     if (!trigger || detail.open) return;
     if (!trigger.getClientRects().length) document.querySelector('[data-filter="all"]').click();
-    (trigger.closest('[data-spotlight]') || trigger).scrollIntoView({block:'center', behavior:'instant'});
+    (trigger.closest('[data-spotlight],.recent-card') || trigger).scrollIntoView({block:'center', behavior:'instant'});
     trigger.focus({preventScroll:true});
     trigger.click();
   }

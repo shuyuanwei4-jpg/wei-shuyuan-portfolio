@@ -25,7 +25,9 @@
 | --- | --- |
 | 内容与交互 · 互动艺术 | [共生深海](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#symbiosis)、[包个饺子](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#dumpling-lab)、[热梗闲谈](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#meme-stage)、[饺子立体书](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#jiaozi-book) |
 | 学习体验 | [追光实验室](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#light-lab)、[第一股](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#first-share) |
-| 手机游戏 | [花灵衣橱](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#satin-bloom)、[落日车神](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#sunset-rush)、[雪夜配对邮局](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#santa-pairs)、[圣诞喵藏藏](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#snow-kitty) |
+| 手机游戏 | [Mewmino 喵喵藏藏](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#mewmino)（[直接试玩](https://shuyuanwei4-jpg.github.io/snow-kitty/?v=23&lang=zh)）、[花灵衣橱](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#satin-bloom)、[落日车神](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#sunset-rush)、[雪夜配对邮局](https://shuyuanwei4-jpg.github.io/wei-shuyuan-portfolio/#santa-pairs) |
+
+在「手机游戏」中，点击 Mewmino 的封面或「在线试玩」直接进入网页版，点击卡片下方的标题查看项目详情。两版都保留了原来的 `#snow-kitty` 分享链接。
 
 视频按需加载。共生深海的 A3 展板可放大浏览或下载原始 PDF。包个饺子包含团队网站和四个交互原型入口。花灵衣橱的短录屏展示 v0.21 的配对操作，试玩链接指向公开发布版本。在线体验需要联网。
 

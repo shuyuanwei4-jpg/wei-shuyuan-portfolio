@@ -1,0 +1,45 @@
+name: Check Mewmino portfolio links
+on:
+  push:
+    branches: [feature/mewmino-play]
+  workflow_dispatch:
+    inputs:
+      published:
+        description: Check the deployed portfolio
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*.html
+            /*.css
+            /*.js
+            /legacy/
+            /assets/
+            !*.mp4
+            !*.pdf
+            /.github/
+      - name: Check both catalogues, links and playable board
+        env:
+          PUBLISHED: ${{ inputs.published }}
+        run: |
+          npm install --no-save --ignore-scripts playwright-core@1.55.0
+          python3 -m http.server 8090 --bind 127.0.0.1 >/tmp/site.log 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          mkdir -p shots
+          node .github/mewmino-check.cjs
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mewmino-portfolio
+          path: shots/
