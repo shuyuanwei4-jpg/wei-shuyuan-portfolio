@@ -1,0 +1,42 @@
+name: Capture game media
+on:
+  push:
+    branches: [qa/mewmino-portfolio-capture]
+permissions:
+  contents: read
+jobs:
+  media:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Capture live menu, board and dance floor
+        run: |
+          npm install --ignore-scripts --no-save playwright-core@1.55.0
+          mkdir -p shots
+          node <<'NODE'
+          const {chromium}=require('playwright-core')
+          ;(async()=>{
+            const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']})
+            try{
+              const p=await b.newPage({viewport:{width:360,height:720},deviceScaleFactor:2,isMobile:true,hasTouch:true})
+              p.setDefaultTimeout(16000)
+              p.on('pageerror',e=>console.log(e.message))
+              await p.goto('https://shuyuanwei4-jpg.github.io/snow-kitty/?v=23&lang=zh')
+              const snap=async name=>{await p.waitForTimeout(1100);await p.screenshot({path:'shots/mewmino-'+name+'.png'})}
+              await p.locator('.tile.open').first().waitFor()
+              await snap('board')
+              await p.locator('#home').tap()
+              await p.locator('#wordmark img').evaluate(i=>i.decode())
+              await snap('menu')
+              await p.locator('#disco').tap()
+              await p.locator('#mixPreview').waitFor()
+              await snap('dance')
+              await snap('party')
+            }finally{await b.close()}
+          })().catch(e=>{console.error(e);process.exitCode=1})
+          NODE
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mewmino-shots
+          path: shots/
