@@ -93,7 +93,7 @@
       date: '2026.12', color: '#bbe7ff', cover: 'mewmino-menu.png', playable: true,
       theme: '逻辑推理 · 猫咪舞厅', summary: '推理找猫，带自家猫上台跳舞。',
       intro: '每行、每列、每种颜色里各藏着一只猫。两只猫不能挨在一起，斜角也不行。从露面的第一只猫开始，试着推断下一只藏在哪一格。',
-      links: [['snow-kitty/?v=23&lang=zh', '在线试玩'], ['snowcat-play/', '早期触屏版']],
+      links: [['snow-kitty/?v=24&lang=zh', '在线试玩'], ['snowcat-play/', '早期触屏版']],
       gallery: [['mewmino-board.png','单击排除，双击找猫'],['ice','冰块与倒计时'],['mewmino-dance.png','猫咪舞厅']],
       chapters: [
         ['把推理过程留在棋盘上', '轻点做标记，拖过一排格子可以连续排除，双击才会确认找猫。标记和答案分开，玩家可以放心试着推一遍，发现矛盾再撤销。'],

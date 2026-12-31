@@ -28,11 +28,14 @@ async function check(browser, edition, mobile) {
     await grid.screenshot({path:'shots/'+tag+'.png'});
     const expected = await art.getAttribute('href');
     assert.equal(new URL(expected).pathname,'/snow-kitty/');
+    assert.equal(new URL(expected).searchParams.get('v'),'24');
     const popup = context.waitForEvent('page');
     await click(mobile ? art.locator('.play-now') : art);
     const game = await popup;
     await game.locator('.tile.open').first().waitFor();
     assert.equal(await game.title(),'Mewmino 喵喵藏藏');
+    assert.equal(await game.locator('meta[name="meow-release"]').getAttribute('content'),'24');
+    assert.equal(await game.locator('#delivery').count(),1);
     assert.equal(await game.locator('.tile').count(),25);
     const tile=game.locator('.tile[data-i="0"]');
     await click(tile);

@@ -1,7 +1,7 @@
 name: Check Mewmino portfolio links
 on:
   push:
-    branches: [feature/mewmino-play]
+    branches: [feature/mewmino-play, feature/mewmino-web24]
   workflow_dispatch:
     inputs:
       published:
